@@ -219,9 +219,9 @@ static/
 **Authentication Flows:**
 The app supports three ways to authenticate:
 
-- GitHub OAuth (auth.js:36-49), with `getUserInfo` resolving the primary verified email
-- Magic links (auth.js:91-138), logged to the console outside production and sent through SendGrid in production
-- OAuth 2.1 provider for the planner (auth.js:80-90), issuing ID tokens with a `github_id` claim
+- GitHub OAuth (auth.js:36-52), with `getUserInfo` resolving the primary verified email
+- Magic links (auth.js:94-141), logged to the console outside production and sent through SendGrid in production
+- OAuth 2.1 provider for the planner (auth.js:83-93), issuing ID tokens with a `github_id` claim
 
 **Database:**
 
@@ -254,7 +254,7 @@ The app supports three ways to authenticate:
 
 **Session Configuration:**
 
-- 7-day expiration and a 24-hour update interval (auth.js:61-64)
+- 7-day expiration and a 24-hour update interval (auth.js:64-67)
 
 ### Demo Application
 
@@ -262,7 +262,7 @@ A separate demo app is mounted at `/demo` to demonstrate cross-application authe
 
 ### Admin UI
 
-Basic admin interface at `/admin` for user management (list users, update roles). The admin plugin is configured in src/auth.js:139.
+Basic admin interface at `/admin` for user management (list users, update roles). The admin plugin is configured in src/auth.js:142.
 
 ## Development Notes
 

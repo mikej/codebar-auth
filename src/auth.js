@@ -37,6 +37,9 @@ export const auth = betterAuth({
     github: {
       clientId: appConfig.social.github.id,
       clientSecret: appConfig.social.github.secret,
+      // Let people choose an account. Otherwise GitHub silently reuses the one
+      // signed in to the browser.
+      prompt: "select_account",
       // Resolve the account email from /user/emails (primary + verified) so
       // returning GitHub users match their existing planner accounts.
       getUserInfo: getGithubUserInfo,
