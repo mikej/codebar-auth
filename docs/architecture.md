@@ -170,6 +170,20 @@ sequenceDiagram
 The flows converge at the token exchange. The only difference is how the user
 authenticates on the auth app.
 
+## Signing out
+
+The planner, the auth app and GitHub each keep their own session. Clearing the
+planner session alone leaves the auth app able to sign the same person back in
+for up to 7 days, without contacting GitHub.
+
+To end both, the planner must clear its own session, then redirect to
+`/logout?redirect_url=<planner homepage>`. The auth app deletes its session and
+returns to the planner. It accepts the homepage of each callback URL in
+`PLANNER_REDIRECT_URIS`; any other URL falls back to the auth app's homepage.
+
+Signing out does not end the GitHub session. GitHub sign-in sends
+`prompt=select_account`, so people can choose an account.
+
 ## Key Components
 
 ### Auth App (`codebar/auth`)

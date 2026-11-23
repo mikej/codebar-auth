@@ -12,6 +12,16 @@ const parseRedirectUris = () =>
     .split(",")
     .map((s) => s.trim());
 
+/**
+ * Homepage of each planner, derived from its callback URL, so that sign-out
+ * can return there. Wildcards are skipped: a wildcard homepage would match
+ * hosts we do not control.
+ */
+export const homepagesFor = (uris) =>
+  uris
+    .filter((uri) => !uri.includes("*") && URL.canParse(uri))
+    .map((uri) => new URL("/", uri).href);
+
 const config = {
   port: process.env.PORT || AUTH_DEFAULT_PORT,
   isProduction: process.env.NODE_ENV === "production",
@@ -22,7 +32,11 @@ const config = {
   planner_url:
     process.env.PLANNER_URL || `http://localhost:${PLANNER_DEFAULT_PORT}`,
   planner_redirect_uris: parseRedirectUris(),
-  allowed_redirects: parseRedirectUris(),
+  // Only /logout uses this list.
+  allowed_redirects: [
+    ...parseRedirectUris(),
+    ...homepagesFor(parseRedirectUris()),
+  ],
   social: {
     github: {
       id: process.env.GITHUB_CLIENT_ID,
